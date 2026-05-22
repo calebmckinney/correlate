@@ -1,0 +1,33 @@
+{
+  "manifest_version": 2,
+  "name": "Correlate",
+  "version": "1.6.0",
+  "description": "Google Trends × US Demographics. Scatter-plots trend interest against election results, income, education, ethnicity, religion, and more — with live correlation analysis.",
+  "permissions": [
+    "*://trends.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://trends.google.com/*"],
+      "js": ["inject_early.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://trends.google.com/*"],
+      "js": ["state_data.js", "content_script.js"],
+      "css": ["panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": ["page_injector.js"],
+  "icons": {
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "trends-demographics@local",
+      "strict_min_version": "109.0"
+    }
+  }
+}
